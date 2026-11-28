@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: only light !important;
+    forced-color-adjust: none;
+    --bio-blush: #f7e4de;
+    --bio-blush-soft: #faf0ec;
+    --bio-blush-tint: #fdf8f6;
+    --bio-ivory: #fffdfb;
+    --bio-rosegold-light: #e4c2b4;
+    --bio-rosegold: #c79282;
+    --bio-rosegold-dark: #9e6657;
+    --bio-wine: #4a1010;
+    --bio-wine-hover: #5e1818;
+    --bio-wine-deep: #340a0a;
+    --header-offset: 64px;
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    color-scheme: only light !important;
+    forced-color-adjust: none;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-offset);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bio-ivory);
+    color: var(--bio-wine);
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color-scheme: only light !important;
+    forced-color-adjust: none;
+    overflow-x: clip;
+    background-color: var(--bio-ivory);
+    color: var(--bio-wine);
+  }
+
+  /* Bloqueio definitivo contra inversão automática de cores em desktops/notebooks com tema escuro */
+  @media (prefers-color-scheme: dark) {
+    :root,
+    html,
+    body {
+      color-scheme: only light !important;
+      forced-color-adjust: none;
+      --bio-blush: #f7e4de;
+      --bio-blush-soft: #faf0ec;
+      --bio-blush-tint: #fdf8f6;
+      --bio-ivory: #fffdfb;
+      --bio-rosegold-light: #e4c2b4;
+      --bio-rosegold: #c79282;
+      --bio-rosegold-dark: #9e6657;
+      --bio-wine: #4a1010;
+      --bio-wine-hover: #5e1818;
+      --bio-wine-deep: #340a0a;
+      background-color: #fffdfb !important;
+      color: #4a1010 !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root,
+    html,
+    body {
+      forced-color-adjust: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.012em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bio-rosegold);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================================
+   ACABAMENTOS ROSE GOLD & SUPERFÍCIES PADRONIZADAS
+   ========================================================= */
+.rosegold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #e4c2b4 25%,
+    #c79282 50%,
+    #e4c2b4 75%,
+    transparent 100%
+  );
+}
+
+.rosegold-border-ring {
+  background: linear-gradient(135deg, #e8c7ba 0%, #c79282 50%, #9e6657 100%);
+}
+
+.surface-blush-gradient {
+  background: linear-gradient(180deg, #fffdfb 0%, #faf0ec 50%, #f7e4de 100%);
+}
+
+.surface-nude-radial {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(247, 228, 222, 0.78), transparent 52%),
+    radial-gradient(circle at 88% 84%, rgba(228, 194, 180, 0.36), transparent 48%),
+    #fffdfb;
+}
+
+/* =========================================================
+   BOTÕES PREMIUM PADRONIZADOS
+   ========================================================= */
+.btn-primary {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full bg-wine-800 px-6 py-3 text-sm font-semibold tracking-wide text-blush-50 shadow-editorial transition-all duration-300;
+  transition-timing-function: var(--ease-luxury);
+}
+
+.btn-primary:hover {
+  @apply -translate-y-0.5 bg-wine-700 shadow-card-hover;
+}
+
+.btn-primary:active {
+  @apply translate-y-0 scale-[0.97];
+}
+
+.btn-secondary {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full border border-rosegold/75 bg-ivory/90 px-6 py-3 text-sm font-semibold tracking-wide text-wine-800 backdrop-blur-sm transition-all duration-300;
+  transition-timing-function: var(--ease-luxury);
+}
+
+.btn-secondary:hover {
+  @apply -translate-y-0.5 border-wine-800/45 bg-blush-200/80 shadow-soft-rose;
+}
+
+.btn-secondary:active {
+  @apply translate-y-0 scale-[0.97];
+}
+
+/* =========================================================
+   NAVEGAÇÃO — LINHA ANIMADA ABAIXO DOS LINKS
+   ========================================================= */
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #c79282, #4a1010);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms var(--ease-luxury);
+}
+
+.nav-link-item:hover::after,
+.nav-link-item[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   SEÇÃO SOBRE A CLÍNICA — CONTORNO ANIMADO NAS LATERAIS
+   ========================================================= */
+.about-photo-shell {
+  position: relative;
+  transition: transform 480ms var(--ease-luxury), box-shadow 480ms var(--ease-luxury);
+}
+
+.about-photo-shell::before,
+.about-photo-shell::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent 0%, #c79282 28%, #4a1010 50%, #c79282 72%, transparent 100%);
+  opacity: 0.72;
+  transition: top 460ms var(--ease-luxury), bottom 460ms var(--ease-luxury), opacity 420ms ease,
+    transform 460ms var(--ease-luxury);
+  pointer-events: none;
+}
+
+.about-photo-shell::before {
+  left: -12px;
+}
+
+.about-photo-shell::after {
+  right: -12px;
+}
+
+@media (hover: hover) {
+  .about-photo-shell:hover {
+    transform: scale(1.028);
+  }
+
+  .about-photo-shell:hover::before {
+    top: 3%;
+    bottom: 3%;
+    opacity: 1;
+    transform: translateX(-4px);
+  }
+
+  .about-photo-shell:hover::after {
+    top: 3%;
+    bottom: 3%;
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+.about-photo-shell:active {
+  transform: scale(1.015);
+}
+
+/* =========================================================
+   CARROSSÉIS DE SERVIÇOS — SCROLLBAR LIMPA
+   ========================================================= */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   SISTEMA DE ANIMAÇÕES DE ROLAGEM (SEO-SAFE & ACESSÍVEL)
+   ========================================================= */
+.reveal-item {
+  transition-property: opacity, transform;
+  transition-duration: 680ms;
+  transition-timing-function: var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+html.js-reveal-ready .reveal-item:not(.is-visible) {
+  opacity: 0;
+}
+
+html.js-reveal-ready .reveal-item[data-reveal='up']:not(.is-visible) {
+  transform: translate3d(0, 26px, 0);
+}
+
+html.js-reveal-ready .reveal-item[data-reveal='left']:not(.is-visible) {
+  transform: translate3d(-34px, 0, 0);
+}
+
+html.js-reveal-ready .reveal-item[data-reveal='right']:not(.is-visible) {
+  transform: translate3d(34px, 0, 0);
+}
+
+html.js-reveal-ready .reveal-item[data-reveal='scale']:not(.is-visible) {
+  transform: scale(0.96);
+}
+
+html.js-reveal-ready .reveal-item[data-reveal='image']:not(.is-visible) {
+  transform: translate3d(0, 18px, 0) scale(1.02);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes bioFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-step-in {
+  animation: bioFadeSlideIn 380ms var(--ease-luxury) both;
+}
+
+@keyframes bioSoftPulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.34), 0 0 0 0 rgba(37, 211, 102, 0.34);
+  }
+  50% {
+    box-shadow: 0 14px 30px rgba(37, 211, 102, 0.42), 0 0 0 9px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-float-pulse {
+  animation: bioSoftPulse 3.2s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf0ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7b2a6;
+  border-radius: 9999px;
+  border: 2px solid #faf0ec;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b87e6e;
+}
+
+/* =========================================================
+   ACESSIBILIDADE: PREFERS-REDUCED-MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  html.js-reveal-ready .reveal-item:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-step-in,
+  .whatsapp-float-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
